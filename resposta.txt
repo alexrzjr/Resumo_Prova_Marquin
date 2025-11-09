@@ -1,0 +1,6 @@
+0: As formas são objetos diferentes
+0: E são idênticos
+1: As formas são objetos diferentes
+1: E são idênticos
+2: As formas são objetos diferentes
+2: E são idênticos

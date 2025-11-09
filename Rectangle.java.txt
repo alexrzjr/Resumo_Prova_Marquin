@@ -1,0 +1,30 @@
+public class Rectangle extends Shape {
+    public int width;
+    public int height;
+
+    // Construtor padrão
+    public Rectangle() {}
+
+    // Construtor de cópia
+    public Rectangle(Rectangle source) {
+        super(source); // reaproveita o construtor de cópia de Shape
+        if (source != null) {
+            this.width = source.width;
+            this.height = source.height;
+        }
+    }
+
+    // Implementação do clone() — retorna uma cópia de si mesmo
+    @Override
+    public Shape clone() {
+        return new Rectangle(this);
+    }
+
+    // Verifica se dois retângulos são idênticos
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof Rectangle) || !super.equals(object)) return false;
+        Rectangle shape = (Rectangle) object;
+        return shape.width == this.width && shape.height == this.height;
+    }
+}

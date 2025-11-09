@@ -1,0 +1,28 @@
+public class Circle extends Shape {
+    public int radius;
+
+    // Construtor padrão
+    public Circle() {}
+
+    // Construtor de cópia
+    public Circle(Circle source) {
+        super(source); // chama o construtor de cópia da classe mãe (Shape)
+        if (source != null) {
+            this.radius = source.radius;
+        }
+    }
+
+    // Implementação do clone() — retorna uma cópia de si mesmo
+    @Override
+    public Shape clone() {
+        return new Circle(this);
+    }
+
+    // Verifica se dois círculos são idênticos
+    @Override
+    public boolean equals(Object object) {
+        if (!(object instanceof Circle) || !super.equals(object)) return false;
+        Circle shape = (Circle) object;
+        return shape.radius == this.radius;
+    }
+}

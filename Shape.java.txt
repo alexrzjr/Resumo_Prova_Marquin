@@ -1,0 +1,28 @@
+public abstract class Shape {
+    public int x;
+    public int y;
+    public String color;
+
+    // Construtor padrão (cria o objeto do zero)
+    public Shape() {}
+
+    // Construtor de cópia (recebe outro Shape como modelo)
+    public Shape(Shape source) {
+        if (source != null) {
+            this.x = source.x;
+            this.y = source.y;
+            this.color = source.color;
+        }
+    }
+
+    // Método abstrato — cada subclasse vai implementar sua própria clonagem
+    public abstract Shape clone();
+
+    // Compara valores dos atributos básicos
+    @Override
+    public boolean equals(Object object2) {
+        if (!(object2 instanceof Shape)) return false;
+        Shape shape2 = (Shape) object2;
+        return shape2.x == x && shape2.y == y && shape2.color.equals(color);
+    }
+}
